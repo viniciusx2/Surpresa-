@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Um pedido especial 💖</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff7aa2;
+      --glass: rgba(255,255,255,0.04);
+      --text:#e6eef8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,122,162,0.08), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(120,200,255,0.04), transparent),
+                  var(--bg);
+      display:flex;align-items:center;justify-content:center;padding:24px;color:var(--text);
+    }
+
+    .card{
+      width:880px;max-width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:18px;padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{display:flex;gap:20px;align-items:center}
+    .logo{
+      width:72px;height:72px;background:linear-gradient(135deg,var(--accent),#7bdff6);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#082033;font-size:28px;box-shadow:0 6px 18px rgba(255,122,162,0.08)
+    }
+    h1{font-size:28px;margin:0}
+    p.lead{margin:6px 0 20px;color:rgba(230,238,248,0.9)}
+
+    .question{
+      display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;border-radius:12px;background:var(--glass);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.02)
+    }
+
+    .buttons{display:flex;gap:16px}
+    button{
+      padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:16px;transition:transform .12s ease,box-shadow .12s ease;
+      box-shadow:0 6px 18px rgba(2,6,23,0.5);
+    }
+
+    .yes{
+      background:linear-gradient(90deg,var(--accent),#ffd1e8);color:#082033
+    }
+    .yes:active{transform:translateY(2px)}
+
+    .no{
+      background:transparent;color:var(--text);padding:10px 18px;border:2px solid rgba(255,255,255,0.06)
+    }
+
+    /* area where extra 'no' buttons will appear */
+    .playground{position:absolute;inset:0;pointer-events:none}
+
+    /* SECOND PAGE */
+    .page2{display:none;flex-direction:column;gap:18px;align-items:center;}
+    .photo{width:160px;height:160px;border-radius:18px;overflow:hidden;border:4px solid rgba(255,255,255,0.04);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .love-text{max-width:720px;text-align:center;font-size:18px;line-height:1.5}
+
+    /* animated floating no buttons */
+    .floating-no{position:absolute;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);pointer-events:auto;user-select:none}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    footer{position:absolute;right:18px;bottom:12px;font-size:12px;color:rgba(230,238,248,0.45)}
+
+    /* responsive */
+    @media (max-width:520px){.card{padding:18px}.logo{width:56px;height:56px;font-size:22px}.yes, .no{font-size:14px;padding:10px 14px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="logo">💌</div>
+      <div>
+        <h1>Minha Forma de demonstrar meu amor!❤️‍🩹</h1>
+        <p class="lead">Escolha com carinho — mas cuidado com o <em>não</em> 😉</p>
+      </div>
+    </header>
+
+    <main style="margin-top:22px;display:flex;flex-direction:column;gap:18px;align-items:center;">
+      <div class="question">
+        <div style="font-size:20px;font-weight:600">Me Desculpa?🥹</div>
+        <div class="buttons">
+          <button class="yes" id="yesBtn">Sim, claro 💖</button>
+          <button class="no" id="noBtn">Não</button>
+        </div>
+        <small style="color:rgba(230,238,248,0.6)">Passe o mouse em "Não" para ver uma surpresa (boa surpresa, prometo)</small>
+      </div>
+
+      <!-- area where extra 'no' clones will appear -->
+      <div class="playground" id="playground"></div>
+
+      <!-- second page content (hidden initially) -->
+      <div class="page2" id="page2">
+        <div class="photo"><img id="photoImg" src="foto7.jpg" alt="Nossa foto"/></div>
+        <div class="love-text" id="loveText">
+          <strong>Oi, meu amor —</strong>
+          <p>Eu sei que não sou uma pessoa perfeita — estou longe disso. Mas quero te pedir desculpas se em algum momento te magoei ou te fiz sofrer. Nunca foi minha intenção.
+Você sabe o quanto eu te amo e o quanto te quero por perto. Quero estar ao seu lado em cada conquista, vibrar com cada sonho realizado e te apoiar em cada passo.
+Quero ser alguém que te ajuda a enfrentar os medos, e não alguém que os causa.
+Eu te amo, de verdade, e tudo o que mais quero é que a gente continue juntos, lado a lado, escrevendo a nossa história. ❤.
+</p>
+          <p style="margin-top:10px;font-weight:700"></p>
+        </div>
+        <button class="yes" id="backBtn">Voltar</button>
+      </div>
+    </main>
+
+    <footer>Feito com carinho, com muito amor Vinicius💕</footer>
+  </div>
+
+  <script>
+    // Elements
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const playground = document.getElementById('playground');
+    const page2 = document.getElementById('page2');
+    const backBtn = document.getElementById('backBtn');
+    const card = document.querySelector('.card');
+
+    // When she hovers the 'no' button, spawn several little 'No' buttons that float away
+    let spawned = 0;
+    noBtn.addEventListener('mouseenter', (e) => {
+      // create a few floating 'No' clones that spread across the card
+      const count = 6; // how many to spawn each hover
+      for (let i=0;i<count;i++){
+        spawnFloatingNo(e.clientX, e.clientY);
+      }
+      // make the original no button jump to a random spot too (hard to click)
+      moveElementRandomly(noBtn);
+    });
+
+    // prevent clicking the no button
+    noBtn.addEventListener('click', (ev)=>{
+      ev.preventDefault();
+    });
+
+    // yes button -> show page 2
+    yesBtn.addEventListener('click', ()=>{
+      showPage2();
+    });
+
+    backBtn.addEventListener('click', ()=>{
+      hidePage2();
+    });
+
+    function showPage2(){
+      // hide the question area and show page2
+      document.querySelector('main').style.alignItems = 'center';
+      // remove all floating elements for clarity
+      playground.innerHTML = '';
+      document.querySelector('.question').style.display = 'none';
+      page2.style.display = 'flex';
+      // soft confetti
+      softConfetti();
+    }
+
+    function hidePage2(){
+      page2.style.display = 'none';
+      document.querySelector('.question').style.display = 'block';
+    }
+
+    function spawnFloatingNo(x, y){
+      spawned++;
+      const node = document.createElement('div');
+      node.className = 'floating-no';
+      node.textContent = 'Não';
+      // place inside the card with random offsets
+      const rect = card.getBoundingClientRect();
+      // random pos within card
+      const rx = Math.random()*(rect.width-60) + rect.left + window.scrollX;
+      const ry = Math.random()*(rect.height-60) + rect.top + window.scrollY;
+      node.style.left = (rx - rect.left) + 'px';
+      node.style.top = (ry - rect.top) + 'px';
+      node.style.animation = `floaty ${3 + Math.random()*2}s ease-in-out infinite`;
+      node.style.opacity = '0';
+      node.style.transition = 'opacity .25s ease, transform .25s ease';
+      playground.appendChild(node);
+      // reveal with slight delay
+      requestAnimationFrame(()=>{ node.style.opacity='1'; node.style.transform='scale(1)'; });
+
+      // after some time let it drift and then remove
+      const driftTime = 4000 + Math.random()*4000;
+      const dx = (Math.random()-0.5)*200;
+      const dy = (Math.random()-0.5)*120;
+      setTimeout(()=>{
+        node.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random()-0.5)*30}deg)`;
+        node.style.opacity = '0';
+      }, driftTime);
+      setTimeout(()=>{ try{ node.remove(); }catch(e){} }, driftTime + 800);
+
+      // make it non-clickable but on hover it multiplies a little
+      node.addEventListener('mouseenter', ()=>{
+        for (let i=0;i<2;i++) spawnFloatingNo();
+      });
+    }
+
+    function moveElementRandomly(el){
+      const rect = card.getBoundingClientRect();
+      const w = el.offsetWidth, h = el.offsetHeight;
+      // compute random position within card (but near bottom area to be playful)
+      const padding = 12;
+      const left = Math.random()*(rect.width - w - padding*2) + padding;
+      const top = Math.random()*(rect.height - h - padding*2) + padding;
+      el.style.position = 'relative';
+      el.style.transition = 'transform .25s ease';
+      el.style.transform = `translate(${left - el.offsetLeft}px, ${top - el.offsetTop}px)`;
+      // after short time, reset transform to keep layout sane
+      setTimeout(()=>{ el.style.transform = ''; el.style.position='static'; }, 600);
+    }
+
+    // small confetti made of hearts
+    function softConfetti(){
+      const colors = ['#ffccd5','#ffd9e8','#ff7aa2','#ffecf3'];
+      const confettiCount = 28;
+      for (let i=0;i<confettiCount;i++){
+        const c = document.createElement('div');
+        c.textContent = '❤';
+        c.style.position = 'fixed';
+        c.style.left = (50 + (Math.random()-0.5)*60) + '%';
+        c.style.top = '-10px';
+        c.style.fontSize = (10+Math.random()*22) + 'px';
+        c.style.opacity = 0.95;
+        c.style.zIndex = 9999;
+        c.style.pointerEvents='none';
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+        const duration = 2500 + Math.random()*1800;
+        const endLeft = (20 + Math.random()*60) + '%';
+        const endTop = (70 + Math.random()*20) + '%';
+        c.animate([
+          {transform:`translateY(0)`, opacity:1},
+          {transform:`translateY(${window.innerHeight*0.9}px)`, opacity:0.2}
+        ],{duration:duration, easing:'ease-out'});
+        setTimeout(()=>{ try{ c.remove(); }catch(e){} }, duration+200);
+      }
+    }
+
+    // small safety: if window resized, clear floats
+    window.addEventListener('resize', ()=>{ playground.innerHTML=''; });
+
+    // Helpful tip: the image src inside #photoImg is "your-photo.jpg". Replace with the path to your image file.
+  </script>
+</body>
+</html>
